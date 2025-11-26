@@ -1,0 +1,122 @@
+/* style.css — 2000s square vibe for Greed video editing portfolio */
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+
+:root{
+  --bg:#0f0f12;
+  --panel:#111216;
+  --accent-red: hsl(4 72% 44% / 0.95);
+  --accent-blue:hsl(210 64% 46% / 0.95);
+  --accent-green:hsl(135 60% 40% / 0.95);
+}
+*{box-sizing:border-box}
+body{font-family:'Space Mono', monospace;background-image:url('./Imagens/galaxia.jpg');background-attachment:fixed;background-size:cover;background-position:center;color:#fff;margin:0;min-height:100vh;font-size:14px;line-height:1.4}
+main{max-width:700px;margin:24px auto;padding:0;background:transparent;border:none;border-radius:0}
+main .topbar{display:none}
+.topbar{display:flex;align-items:center;gap:18px;padding:12px 20px;background:#0f0f0f;border:4px solid #000;border-radius:6px;box-shadow:0 6px 0 rgba(0,0,0,.6)}
+.topbar h1{font-size:1.15rem;letter-spacing:0.8px;margin:0;word-break:break-word}
+
+/* Dropdown */
+.dropdown-wrapper{position:relative;margin-top:26px}
+
+.dropdown{position:relative;width:100%;max-width:1000px;background:#121212;border:4px solid #000;padding:60px 20px;display:grid;gap:16px;border-radius:6px;margin:0 auto}
+
+.back-arrow{position:absolute;top:12px;left:12px;font-size:32px;color:#fff;text-decoration:none;cursor:pointer;transition:transform .2s ease}
+.back-arrow:hover{transform:scale(1.2)}
+
+.galaxy{position:relative;height:220px;display:flex;align-items:center;justify-content:center;border-radius:4px;overflow:hidden;border:3px solid #000;background:linear-gradient(180deg, rgba(0,0,0,0.4), rgba(0,0,0,0.6))}
+.galaxy-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05);opacity:.98;transform:scale(1.05);transition:transform .9s ease}
+.galaxy:hover .galaxy-bg{transform:scale(1.08)}
+.center-icon{position:relative;width:180px;height:180px;display:flex;align-items:center;justify-content:center;border:4px dashed #000;background:rgba(0,0,0,.35);border-radius:6px;z-index:2}
+.center-icon img{width:88%;height:88%;object-fit:cover;display:block;border-radius:4px}
+
+/* Buttons row */
+.menu-buttons{display:flex;gap:12px;align-items:center;justify-content:center;padding:12px 8px}
+.btn{display:inline-flex;text-decoration:none;color:#fff;font-weight:700;padding:12px 20px;border:4px solid #000;border-radius:4px;box-shadow:0 6px 0 rgba(0,0,0,.6);transform:translateY(0);transition:transform .15s ease, box-shadow .15s ease, filter .22s ease}
+.btn:hover{transform:translateY(-6px);box-shadow:0 20px 0 rgba(0,0,0,.35)}
+.btn:active{transform:translateY(-2px)}
+
+/* desaturated colors */
+.btn.red{background: hsl(4 60% 44% / 0.95);filter:saturate(.85)}
+.btn.blue{background: hsl(210 64% 48% / 0.95);filter:saturate(.88)}
+.btn.green{background: hsl(140 58% 40% / 0.95);filter:saturate(.8)}
+
+/* Social icons */
+.social-row{display:flex;justify-content:center;gap:12px;padding-top:12px}
+.social{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:6px;text-decoration:none;color:#fff;font-size:18px;border:4px solid #000;transition:transform .15s ease, filter .2s ease}
+.social:hover{transform:translateY(-6px) rotate(-3deg)}
+.social.youtube{background: #c72a2a}
+.social.twitch{background: #9146ff}
+.social.x{background: #111}
+.social.discord{background: #5865f2}
+
+/* Service Tabs */
+.service-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0;overflow-x:auto}
+.tab-btn{background:#1a1a1a;border:4px solid #000;color:#fff;padding:10px 12px;border-radius:4px;cursor:pointer;font-weight:700;transition:all .2s ease;font-size:0.85rem;white-space:nowrap;font-family:'Space Mono', monospace}
+.tab-btn:hover{background:#252525;transform:translateY(-2px)}
+.tab-btn.active{background:#9146ff;box-shadow:0 6px 0 rgba(0,0,0,.6)}
+
+/* Animated button for Oferta Mensal */
+.animated-btn{animation:colorShift 2s ease-in-out infinite}
+@keyframes colorShift{
+  0%{background:#5c0a2f;border-color:#5c0a2f}
+  50%{background:#7a2d6f;border-color:#7a2d6f}
+  100%{background:#5c0a2f;border-color:#5c0a2f}
+}
+.animated-btn:hover{background:#8a3d7f;transform:translateY(-2px)}
+.animated-btn.active{animation:none;background:#9146ff;box-shadow:0 6px 0 rgba(0,0,0,.6)}
+.tab-content{display:none;background:#1a1a1a;border:4px solid #000;padding:16px;border-radius:4px;margin-top:12px;word-break:break-word;overflow-wrap:break-word}
+.tab-content.active{display:block}
+.tab-content h3{margin-top:0;color:#fff;word-break:break-word}
+.tab-content p{color:#ccc;word-break:break-word}
+.consultar-btn{display:inline-block;background:#1a1a1a;border:4px solid #9146ff;color:#9146ff;padding:12px 20px;border-radius:4px;text-decoration:none;font-weight:700;margin-top:12px;transition:all .2s ease;cursor:pointer}
+.consultar-btn:hover{background:#9146ff;color:#fff;transform:translateY(-2px)}
+.comissionar-btn{display:inline-block;background:#1a1a1a;border:4px solid #7eff7e;color:#7eff7e;padding:12px 20px;border-radius:4px;text-decoration:none;font-weight:700;margin-top:12px;transition:all .2s ease;cursor:pointer}
+.comissionar-btn:hover{background:#7eff7e;color:#000;transform:translateY(-2px)}
+.promotion-section{display:block}
+#video-longo.tab-content ~ .promotion-section{display:none}
+
+/* Carousel */
+.carousel-container{display:flex;align-items:center;gap:12px;margin-top:24px}
+.carousel-viewport{flex:1;overflow:hidden;border:4px solid #000;border-radius:6px;background:#0a0a0a;padding:0 12px}
+.carousel-track{display:flex;gap:16px;transition:transform .4s cubic-bezier(.25,.46,.45,.94);padding:12px 0}
+.carousel-item{flex:0 0 100%;min-width:0;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;padding:0 12px;box-sizing:border-box}
+.video-thumb{position:relative;width:100%;max-width:720px;height:280px;border-radius:6px;border:4px solid #000;overflow:hidden;background:#000;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box}
+.video-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease, filter .3s ease}
+.video-thumb video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.video-thumb:hover img{transform:scale(1.05);filter:brightness(1.1)}
+.video-overlay{display:none !important}
+.carousel-item h3{margin:0;font-size:1rem;color:#fff;word-break:break-word}
+.carousel-item p{margin:0;font-size:0.85rem;color:#ccc;word-break:break-word}
+
+.carousel-btn{position:relative;width:48px;height:48px;border-radius:6px;border:4px solid #fff;background:rgba(0,0,0,.6);color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s ease}
+.carousel-btn:hover{background:rgba(0,0,0,.9);transform:scale(1.1)}
+.carousel-btn:active{transform:scale(0.95)}
+
+/* Price Cards */
+.price-card{background:#1a1a1a;border:4px solid #000;border-radius:6px;padding:16px;flex:1;min-width:200px;max-width:280px;text-align:center;transition:all .3s ease;word-break:break-word}
+.price-card:hover{transform:translateY(-8px);background:#252525;box-shadow:0 12px 24px rgba(0,0,0,.4)}
+.price-card h3{margin:0 0 12px 0;font-size:1.1rem;color:#fff;word-break:break-word}
+.price-card.featured{border:4px solid #9146ff;background:#2a1a3a}
+.price-card.featured h3{color:#b497ff;word-break:break-word}
+.price{font-size:2rem;font-weight:900;color:#7eff7e;margin:12px 0;letter-spacing:1px}
+.price-card ul{list-style:none;padding:0;margin:12px 0 0 0;text-align:left;font-size:0.9rem;color:#ccc}
+.price-card li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-word}
+.price-card li:last-child{border-bottom:none}
+
+/* Botão Aceitar Termos */
+.btn-accept-terms{display:inline-block;background:#7eff7e;color:#000;padding:14px 28px;border:4px solid #000;border-radius:4px;text-decoration:none;font-weight:700;font-family:'Space Mono', monospace;font-size:1rem;cursor:pointer;transition:all .2s ease;box-shadow:0 6px 0 rgba(0,0,0,.6);transform:translateY(0)}
+.btn-accept-terms:hover{transform:translateY(-6px);box-shadow:0 20px 0 rgba(0,0,0,.35);background:#9eff9e}
+.btn-accept-terms:active{transform:translateY(-2px)}
+
+/* Footer */
+.credits{margin-top:26px;text-align:center;opacity:.85}
+
+/* Small screens */
+@media (max-width:640px){
+  .galaxy{height:160px}
+  .center-icon{width:88px;height:88px}
+  .carousel-btn{width:40px;height:40px;font-size:16px;left:-56px}
+  .carousel-btn.next{left:auto;right:-56px}
+  .carousel-item h3{font-size:0.9rem}
+  .video-thumb{height:200px}
+}

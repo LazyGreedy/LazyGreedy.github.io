@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portifólio — Greed</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <main>
+        <section class="dropdown-wrapper">
+            <div class="dropdown" id="dropdownMenu" aria-hidden="false">
+                <a href="home.html" class="back-arrow">&lt;</a>
+                <header class="topbar">
+                    <h1>Portifólio</h1>
+                </header>
+                <section style="padding:24px;">
+            <p>Escolha um serviço de edição:</p>
+            
+            <!-- Service Tabs -->
+            <div class="service-tabs">
+                <button class="tab-btn active" data-tab="shorts-simples">Shorts Simples - R$ 5</button>
+                <button class="tab-btn" data-tab="shorts-complexo">Shorts Complexo - R$ 10</button>
+                <button class="tab-btn" data-tab="video-longo">Vídeo Longo</button>
+            </div>
+            
+            <div id="shorts-simples" class="tab-content active">
+                <h3>Shorts Simples</h3>
+                <p>Começou agora e quer dar o primeiro passo no mundo da 
+                    criação de conteúdo sem gastar muito ? essa é a melhor opção para você!</p>
+                <p>Inclui edição básica, cortes e transições simples.
+                </p>
+                <p style="font-size:1.2rem;color:#7eff7e;font-weight:bold;">R$ 5,00</p>
+                <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="comissionar-btn">Comissionar</a>
+            </div>
+            
+            <div id="shorts-complexo" class="tab-content">
+                <h3>Shorts Complexo</h3>
+                <p>Começou a criar conteúdo do zero ? precisa de algo mais complexo como animações simples, transições e efeitos visuais pra mudar a experiência ? então vai com essa aqui, edição superior a primeira mas ainda no precinho que cabe no seu bolso !   </p>
+                <p style="font-size:1.2rem;color:#7eff7e;font-weight:bold;">R$ 10,00</p>
+                <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="comissionar-btn">Comissionar</a>
+            </div>
+            
+            <div id="video-longo" class="tab-content">
+                <h3>Vídeo Longo</h3>
+                <p>Os shorts são bons mas não dá pra fazer tudo neles né, precisando de um video maior, com mais detalhes e uma edição dinâmica pra prender a atenção ? então essa aqui é a solução ! (até rimou ala )</p>
+                <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="consultar-btn">Consultar</a>
+            </div>
+            
+            <!-- Video Carousels per tab -->
+            <div style="margin-top:24px;">
+            <h3>Portfólio de Trabalhos</h3>
+
+            <!-- Carousel for Shorts Simples (visible by default) -->
+            <div class="carousel-container" data-carousel="simples" style="margin-top:12px;">
+                <button class="carousel-btn prev" aria-label="Vídeo anterior">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <div class="carousel-viewport">
+                    <div class="carousel-track">
+                        <!-- simples: these videos belong to Shorts Simples -->
+                        <div class="carousel-item">
+                            <div class="video-thumb">
+                                <video controls muted playsinline preload="metadata" src="videos/Ele%20sabe%20seu%20lugar%20port.mp4"></video>
+                                <div class="video-overlay"><i class="fa-solid fa-play"></i></div>
+                            </div>
+                            <h3>Ele sabe seu lugar</h3>
+                            <p>Trecho do portfólio — storytelling.</p>
+                        </div>
+
+                        <div class="carousel-item">
+                            <div class="video-thumb">
+                                <video controls muted playsinline preload="metadata" src="videos/Ex%20corna%20port.mp4"></video>
+                                <div class="video-overlay"><i class="fa-solid fa-play"></i></div>
+                            </div>
+                            <h3>Ex corna</h3>
+                            <p>Edição com cortes rápidos e humor.</p>
+                        </div>
+
+                        <div class="carousel-item">
+                            <div class="video-thumb">
+                                <video controls muted playsinline preload="metadata" src="videos/moises.mp4"></video>
+                                <div class="video-overlay"><i class="fa-solid fa-play"></i></div>
+                            </div>
+                            <h3>Moises</h3>
+                            <p>Projeto maior com narrativa.</p>
+                        </div>
+
+                        <div class="carousel-item">
+                            <div class="video-thumb">
+                                <video controls muted playsinline preload="metadata" src="videos/Roubei%20pao.mp4"></video>
+                                <div class="video-overlay"><i class="fa-solid fa-play"></i></div>
+                            </div>
+                            <h3>Roubei pão</h3>
+                            <p>Clip curto com cortes e ritmo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-btn next" aria-label="Próximo vídeo">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <!-- Carousel for Shorts Complexo (hidden by default) -->
+            <div class="carousel-container" data-carousel="complexo" style="margin-top:12px;display:none;">
+                <button class="carousel-btn prev" aria-label="Vídeo anterior">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <div class="carousel-viewport">
+                    <div class="carousel-track">
+                        <!-- complexo: taxad and diferença -->
+                        <div class="carousel-item">
+                            <div class="video-thumb">
+                                <video controls muted playsinline preload="metadata" src="videos/Taxad.mp4"></video>
+                                <div class="video-overlay"><i class="fa-solid fa-play"></i></div>
+                            </div>
+                            <h3>Eles taxaram a dificuldade dos bosses do Silk Song </h3>
+                            <p>Exemplo de edição com efeitos.</p>
+                        </div>
+
+                        <div class="carousel-item">
+                            <div class="video-thumb">
+                                <video controls muted playsinline preload="metadata" src="videos/diferença.mp4"></video>
+                                <div class="video-overlay"><i class="fa-solid fa-play"></i></div>
+                            </div>
+                            <h3>Diferença entre os cartógrafos</h3>
+                            <p>Short edit — cortes rápidos e ritmo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-btn next" aria-label="Próximo vídeo">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+            </div>
+
+            <!-- Promotion Section Shorts Simples -->
+            <div class="promotion-section promotion-simples" style="margin-top:32px;display:flex;justify-content:center;">
+                <div class="price-card featured" style="max-width:400px;">
+                    <h3>Promoção Especial!</h3>
+                    <p style="font-size:1.1rem;margin:12px 0;">Pacote com 5 shorts simples</p>
+                    <div style="display:flex;gap:12px;align-items:center;justify-content:center;margin:16px 0;">
+                        <span style="text-decoration:line-through;color:#999;font-size:1rem;">R$ 25</span>
+                        <span class="price">R$ 20</span>
+                    </div>
+                    <p style="color:#7eff7e;font-weight:bold;">Desconto de 20%!</p>
+                </div>
+            </div>
+
+            <!-- Promotion Section Shorts Complexo -->
+            <div class="promotion-section promotion-complexo" style="margin-top:32px;display:none;justify-content:center;">
+                <div class="price-card featured" style="max-width:400px;">
+                    <h3>Promoção Especial!</h3>
+                    <p style="font-size:1.1rem;margin:12px 0;">Pacote com 5 shorts complexos</p>
+                    <div style="display:flex;gap:12px;align-items:center;justify-content:center;margin:16px 0;">
+                        <span style="text-decoration:line-through;color:#999;font-size:1rem;">R$ 50</span>
+                        <span class="price">R$ 40</span>
+                    </div>
+                    <p style="color:#7eff7e;font-weight:bold;">Desconto de 20%!</p>
+                </div>
+            </div>
+
+            <!-- Footer Section -->
+            <div style="margin-top:40px;text-align:center;padding:24px;background:#1a1a1a;border:4px solid #000;border-radius:6px;">
+                <p style="color:#ccc;font-size:1rem;margin:0 0 16px 0;">Não sabe qual opção se encaixa pra você ? manda mensagem que a gente troca uma ideia</p>
+                <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="social discord" style="width:60px;height:60px;font-size:28px;"><i class="fa-brands fa-discord"></i></a>
+            </div>
+
+                </section>
+            </div>
+        </section>
+    </main>
+    <script src="carousel.js"></script>
+</body>
+</html>
