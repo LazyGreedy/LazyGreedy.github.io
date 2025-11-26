@@ -4,7 +4,7 @@ Este projeto é um exemplo de portfólio para edição de vídeo com estética a
 
 Como usar:
 
-- Abra `home.html` no seu navegador para ver a página principal.
+- Abra `index.html` no seu navegador para ver a página principal.
 - Use o botão "Menu" para abrir o dropdown, ver o ícone central, os botões e as redes sociais.
 - Cada botão aponta para as páginas `termos.html`, `portfolio.html`, `precos.html`.
 
@@ -13,4 +13,4 @@ Dependências externas:
 - Imagens no dropdown carregadas via URLs (poderá trocar por imagens locais se preferir).
 
 Dicas:
-- Para desenvolver localmente, rode um servidor estático na pasta do projeto (ex.: `python -m http.server`), ou apenas abra `home.html` diretamente no navegador.
+- Para desenvolver localmente, rode um servidor estático na pasta do projeto (ex.: `python -m http.server`), ou apenas abra `index.html` diretamente no navegador.
