@@ -26,11 +26,11 @@ main .topbar{display:none}
 .galaxy{position:relative;height:220px;display:flex;align-items:center;justify-content:center;border-radius:4px;overflow:hidden;border:3px solid #000;background:linear-gradient(180deg, rgba(0,0,0,0.4), rgba(0,0,0,0.6))}
 .galaxy-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05);opacity:.98;transform:scale(1.05);transition:transform .9s ease}
 .galaxy:hover .galaxy-bg{transform:scale(1.08)}
-.center-icon{position:relative;width:180px;height:180px;display:flex;align-items:center;justify-content:center;border:4px dashed #000;background:rgba(0,0,0,.35);border-radius:6px;z-index:2}
-.center-icon img{width:88%;height:88%;object-fit:cover;display:block;border-radius:4px}
+.center-icon{position:relative;width:180px;height:180px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);border-radius:6px;z-index:2}
+.center-icon img{width:100%;height:100%;object-fit:cover;display:block;border-radius:4px}
 
 /* Buttons row */
-.menu-buttons{display:flex;gap:12px;align-items:center;justify-content:center;padding:12px 8px}
+.menu-buttons{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:12px 8px}
 .btn{display:inline-flex;text-decoration:none;color:#fff;font-weight:700;padding:12px 20px;border:4px solid #000;border-radius:4px;box-shadow:0 6px 0 rgba(0,0,0,.6);transform:translateY(0);transition:transform .15s ease, box-shadow .15s ease, filter .22s ease}
 .btn:hover{transform:translateY(-6px);box-shadow:0 20px 0 rgba(0,0,0,.35)}
 .btn:active{transform:translateY(-2px)}
@@ -81,6 +81,7 @@ main .topbar{display:none}
 .carousel-track{display:flex;gap:16px;transition:transform .4s cubic-bezier(.25,.46,.45,.94);padding:12px 0}
 .carousel-item{flex:0 0 100%;min-width:0;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;padding:0 12px;box-sizing:border-box}
 .video-thumb{position:relative;width:100%;max-width:720px;height:280px;border-radius:6px;border:4px solid #000;overflow:hidden;background:#000;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box}
+.video-thumb a{width:100%;height:100%}
 .video-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease, filter .3s ease}
 .video-thumb video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
 .video-thumb:hover img{transform:scale(1.05);filter:brightness(1.1)}
@@ -115,8 +116,7 @@ main .topbar{display:none}
 @media (max-width:640px){
   .galaxy{height:160px}
   .center-icon{width:88px;height:88px}
-  .carousel-btn{width:40px;height:40px;font-size:16px;left:-56px}
-  .carousel-btn.next{left:auto;right:-56px}
+  .carousel-btn{width:40px;height:40px;font-size:16px}
   .carousel-item h3{font-size:0.9rem}
   .video-thumb{height:200px}
 }
