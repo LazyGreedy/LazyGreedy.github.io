@@ -1,11 +1,13 @@
 // carousel.js — support multiple independent carousels and tabs
 document.addEventListener('DOMContentLoaded', () => {
+  const pauseAll = () => document.querySelectorAll('video').forEach(v => v.pause());
+
   // Initialize each carousel container separately
   const carousels = document.querySelectorAll('.carousel-container');
 
   carousels.forEach(container => {
     const track = container.querySelector('.carousel-track');
-    const items = container.querySelectorAll('.carousel-item');
+    const items = track.children; // coleção viva: o youtube.js troca os itens
     const prev = container.querySelector('.carousel-btn.prev');
     const next = container.querySelector('.carousel-btn.next');
     let current = 0;
@@ -29,8 +31,8 @@ document.addEventListener('DOMContentLoaded', () => {
       track.style.transform = `translateX(${-offsetPx}px)`;
     }
 
-    if (prev) prev.addEventListener('click', () => move(current - 1));
-    if (next) next.addEventListener('click', () => move(current + 1));
+    if (prev) prev.addEventListener('click', () => { pauseAll(); move(current - 1); });
+    if (next) next.addEventListener('click', () => { pauseAll(); move(current + 1); });
 
     // play/pause when clicking inside the video-thumb (keeps controls usable)
     container.addEventListener('click', (e) => {
@@ -61,21 +63,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const visibleCarousel = Array.from(document.querySelectorAll('.carousel-container'))
       .find(c => c.offsetParent !== null);
     if (!visibleCarousel) return;
-    const track = visibleCarousel.querySelector('.carousel-track');
-    const items = visibleCarousel.querySelectorAll('.carousel-item');
-    if (!items.length) return;
-    // compute current index from transform
-    const style = getComputedStyle(track);
-    const matrix = style.transform;
-    let current = 0;
-    if (matrix && matrix !== 'none') {
-      const values = matrix.match(/matrix.*\((.+)\)/)[1].split(',');
-      const tx = parseFloat(values[4]);
-      // tx in px — compute percent by comparing to track width
-      const trackWidth = track.getBoundingClientRect().width;
-      const percent = (tx / trackWidth) * 100;
-      current = Math.round(Math.abs(percent) / 100);
-    }
     if (e.key === 'ArrowLeft') visibleCarousel.querySelector('.carousel-btn.prev')?.click();
     if (e.key === 'ArrowRight') visibleCarousel.querySelector('.carousel-btn.next')?.click();
   });
@@ -88,6 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   tabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
+      pauseAll();
       const tabName = btn.getAttribute('data-tab');
 
       // Remove active class from all buttons and contents
